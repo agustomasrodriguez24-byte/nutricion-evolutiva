@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrición Evolutiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1a1612;
+    --surface: #221c17;
+    --surface-2: #2a231d;
+    --border: rgba(242,235,221,0.10);
+    --border-strong: rgba(242,235,221,0.18);
+    --text: #f2ebdd;
+    --text-muted: #b5a892;
+    --text-faint: #80755f;
+
+    --water: #5fa8a0;
+    --water-soft: rgba(95,168,160,0.14);
+    --plant: #8a9d68;
+    --plant-soft: rgba(138,157,104,0.14);
+    --animal: #c97b4a;
+    --animal-soft: rgba(201,123,74,0.14);
+    --self: #9684b8;
+    --self-soft: rgba(150,132,184,0.14);
+
+    --display: 'Fraunces', serif;
+    --body: 'Work Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img, svg{ display:block; max-width:100%; }
+  a{ color: inherit; }
+
+  .wrap{ max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+
+  /* ---------- Texture ---------- */
+  .grain{
+    position: fixed; inset:0; pointer-events:none; z-index: 1;
+    opacity: 0.035; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(26,22,18,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 20px 28px;
+  }
+  .logo{
+    font-family: var(--display);
+    font-size: 19px; font-weight: 600; letter-spacing: 0.01em;
+  }
+  .logo span{ color: var(--water); font-style: italic; font-weight: 400; }
+  .nav-links{ display:flex; gap: 36px; list-style:none; }
+  .nav-links a{
+    font-size: 13.5px; text-decoration:none; color: var(--text-muted);
+    letter-spacing: 0.04em; text-transform: uppercase;
+    transition: color .25s ease;
+  }
+  .nav-links a:hover{ color: var(--text); }
+  .nav-cta{
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.03em;
+    padding: 10px 18px; border: 1px solid var(--border-strong); border-radius: 100px;
+    text-decoration:none; color: var(--text); white-space: nowrap;
+    transition: border-color .25s ease, background .25s ease;
+  }
+  .nav-cta:hover{ border-color: var(--water); background: var(--water-soft); }
+  .nav-mobile-hide{ display:flex; }
+  @media (max-width: 760px){
+    .nav-mobile-hide{ display:none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position: relative;
+    padding: 100px 0 70px;
+    overflow: hidden;
+  }
+  .hero-inner{
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items:center;
+  }
+  @media (max-width: 900px){
+    .hero-inner{ grid-template-columns: 1fr; gap: 40px; }
+    .hero{ padding-top: 60px; }
+  }
+  .eyebrow{
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--water);
+    display:flex; align-items:center; gap: 10px; margin-bottom: 22px;
+  }
+  .eyebrow::before{
+    content:''; width: 22px; height: 1px; background: var(--water);
+  }
+  h1{
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(34px, 5.2vw, 60px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    max-width: 13ch;
+  }
+  h1 em{ font-style: italic; font-weight: 400; color: var(--water); }
+  .hero p.sub{
+    margin-top: 24px;
+    font-size: 18px; color: var(--text-muted);
+    max-width: 46ch; line-height: 1.65;
+  }
+  .hero-ctas{ display:flex; gap: 16px; margin-top: 36px; flex-wrap: wrap; align-items:center; }
+  .btn-primary{
+    font-family: var(--mono); font-size: 13.5px; letter-spacing: 0.03em;
+    background: var(--text); color: var(--bg);
+    padding: 15px 26px; border-radius: 100px; text-decoration:none;
+    transition: transform .25s ease, box-shadow .25s ease;
+    display:inline-block;
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+  .hero-note{ font-size: 13px; color: var(--text-faint); }
+
+  /* strata illustration */
+  .strata{ position:relative; width: 100%; aspect-ratio: 1/1.05; }
+  .strata svg{ width:100%; height:100%; }
+  .strata-band{
+    transform-origin: center;
+    animation: drift 9s ease-in-out infinite;
+  }
+  .strata-band:nth-child(2){ animation-delay: -2s; }
+  .strata-band:nth-child(3){ animation-delay: -4.5s; }
+  .strata-band:nth-child(4){ animation-delay: -6.5s; }
+  @keyframes drift{
+    0%, 100%{ transform: translateY(0px); }
+    50%{ transform: translateY(-5px); }
+  }
+
+  /* ---------- Test promo (3 steps) ---------- */
+  .test-promo{
+    display:flex; align-items:stretch; gap: 0;
+    margin-top: 60px;
+    border-top: 1px solid var(--border);
+    padding-top: 44px;
+  }
+  .test-promo-step{
+    flex:1; text-decoration:none; color: inherit; padding: 8px 22px 8px 0;
+  }
+  .test-promo-step.main{
+    flex: 1.6;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    padding: 34px;
+    transition: border-color .25s ease, transform .25s ease;
+  }
+  .test-promo-step.main:hover{ border-color: var(--water); transform: translateY(-3px); }
+  .step-num{
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--water);
+    display:block; margin-bottom: 14px;
+  }
+  .test-promo-step:not(.main) .step-num{ color: var(--text-faint); }
+  .test-promo-step h3{
+    font-family: var(--display); font-weight: 500; margin-bottom: 10px;
+  }
+  .test-promo-step.main h3{ font-size: 26px; }
+  .test-promo-step:not(.main) h3{ font-size: 18px; color: var(--text-muted); }
+  .test-promo-step p{ font-size: 14.5px; color: var(--text-muted); line-height: 1.6; }
+  .test-promo-step:not(.main) p{ font-size: 13.5px; color: var(--text-faint); }
+  .step-cta{
+    display:inline-block; margin-top: 18px; font-family: var(--mono); font-size: 13px;
+    color: var(--water);
+  }
+  .test-promo-arrow{
+    display:flex; align-items:center; justify-content:center; color: var(--text-faint); font-size: 20px; padding: 0 6px;
+  }
+  @media (max-width: 800px){
+    .test-promo{ flex-direction:column; gap: 24px; }
+    .test-promo-arrow{ transform: rotate(90deg); padding: 0; align-self:center; }
+    .test-promo-step{ padding: 0; }
+  }
+
+  /* ---------- Intro band ---------- */
+  .intro{
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 64px 0;
+  }
+  .intro-inner{
+    display:grid; grid-template-columns: 0.9fr 1.6fr; gap: 50px;
+  }
+  @media (max-width: 800px){ .intro-inner{ grid-template-columns: 1fr; gap: 24px; } }
+  .intro-label{
+    font-family: var(--mono); font-size: 13px; color: var(--text-faint);
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .intro-text{ font-size: 19px; color: var(--text-muted); max-width: 62ch; line-height: 1.7; }
+  .intro-text strong{ color: var(--text); font-weight: 500; }
+
+  /* ---------- Section markers (depth indicator) ---------- */
+  .pillars-nav{
+    display:flex; justify-content:center; gap: 0; padding: 50px 0 10px;
+  }
+  .pillars-nav a{
+    text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:10px;
+    padding: 0 28px; position:relative;
+  }
+  .pillars-nav a:not(:last-child)::after{
+    content:''; position:absolute; right:0; top: 6px; width:1px; height: 14px; background: var(--border-strong);
+  }
+  .pillars-nav .dot{ width:8px; height:8px; border-radius:50%; background: var(--dotcolor); }
+  .pillars-nav .num{ font-family: var(--mono); font-size: 12px; color: var(--text-faint); }
+  @media (max-width: 700px){ .pillars-nav{ flex-wrap: wrap; row-gap: 18px; } }
+
+  /* ---------- Pillar sections ---------- */
+  .pillar{
+    padding: 110px 0;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 90px;
+  }
+  .pillar-grid{
+    display:grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: stretch;
+  }
+  @media (max-width: 880px){ .pillar-grid{ grid-template-columns: 1fr; gap: 44px; } }
+  .pillar.reverse .pillar-grid{ direction: rtl; }
+  .pillar.reverse .pillar-grid > *{ direction: ltr; }
+
+  .pillar-eyebrow{
+    font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--pcolor); margin-bottom: 18px; display:flex; align-items:center; gap:12px;
+  }
+  .pillar-eyebrow .n{ font-size: 26px; opacity: 0.35; font-family: var(--display); }
+  .pillar h2{
+    font-family: var(--display); font-weight: 500; font-size: clamp(28px, 3.4vw, 40px);
+    line-height: 1.15; margin-bottom: 22px; max-width: 14ch;
+  }
+  .pillar-body{ color: var(--text-muted); font-size: 17px; line-height: 1.75; max-width: 50ch; }
+  .pillar-body strong{ color: var(--text); font-weight: 500; }
+
+  .micro{
+    margin-top: 30px;
+    border-left: 2px solid var(--pcolor);
+    padding: 14px 20px;
+    background: var(--psoft);
+    border-radius: 0 10px 10px 0;
+  }
+  .micro .label{
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform:uppercase;
+    color: var(--pcolor); margin-bottom: 6px; display:block;
+  }
+  .micro p{ font-size: 15.5px; color: var(--text); }
+
+  /* product card */
+  .product-card{
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    padding: 30px;
+    position: sticky; top: 110px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .product-tag{
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform:uppercase;
+    color: var(--pcolor); margin-bottom: 14px;
+  }
+  .product-visual{
+    width:100%; aspect-ratio: 3/4; border-radius: 12px; margin-bottom: 22px;
+    background: linear-gradient(155deg, var(--psoft), var(--surface-2));
+    border: 1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    overflow: hidden;
+  }
+  .body-organ-svg{ width: 78%; height: 92%; }
+  .organ-glow{ animation: organPulse 3.2s ease-in-out infinite; transform-origin: center; }
+  .organ-glow.slow{ animation-duration: 4.4s; animation-delay: -1.4s; }
+  .organ-drift{ animation: organDrift 3.6s ease-in-out infinite; }
+  @keyframes organPulse{
+    0%, 100%{ opacity: 0.55; }
+    50%{ opacity: 1; }
+  }
+  @keyframes organDrift{
+    0%, 100%{ transform: translateY(0); opacity: 0.3; }
+    50%{ transform: translateY(-10px); opacity: 0.8; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .organ-glow, .organ-drift{ animation: none; }
+  }
+  .product-name{ font-family: var(--display); font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+  .product-desc{ font-size: 14.5px; color: var(--text-muted); line-height: 1.6; margin-bottom: 22px; flex: 1; }
+  .product-foot{ display:flex; align-items:center; justify-content:space-between; gap: 14px; margin-top: auto; }
+  .product-price{ font-family: var(--mono); font-size: 14px; color: var(--text-faint); }
+  .product-btn{
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.02em;
+    border: 1px solid var(--pcolor); color: var(--pcolor);
+    padding: 11px 18px; border-radius: 100px; text-decoration:none;
+    transition: background .25s ease, color .25s ease;
+    white-space: nowrap;
+  }
+  .product-btn:hover{ background: var(--pcolor); color: var(--bg); }
+
+  /* ---------- Subscription ---------- */
+  .subscription{
+    padding: 120px 0 100px;
+    border-bottom: 1px solid var(--border);
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(95,168,160,0.06), transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(150,132,184,0.06), transparent 50%);
+  }
+  .sub-head{ text-align:center; max-width: 640px; margin: 0 auto 56px; }
+  .sub-head h2{
+    font-family: var(--display); font-weight: 500; font-size: clamp(28px, 4vw, 42px);
+    margin: 18px 0 18px; line-height: 1.15;
+  }
+  .sub-lead{ color: var(--text-muted); font-size: 16.5px; line-height: 1.7; }
+
+  .value-row{
+    display:flex; justify-content:center; gap: 0; max-width: 780px; margin: 0 auto 50px;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .value-item{
+    flex:1; text-align:center; padding: 22px 20px; position:relative;
+  }
+  .value-item:not(:last-child)::after{
+    content:''; position:absolute; right:0; top:20%; bottom:20%; width:1px; background: var(--border);
+  }
+  .value-label{ display:block; font-family: var(--mono); font-size: 11px; letter-spacing:0.08em; text-transform:uppercase; color: var(--text-faint); margin-bottom: 8px; }
+  .value-val{ display:block; font-size: 14px; color: var(--text); line-height:1.4; }
+  @media (max-width: 700px){
+    .value-row{ flex-direction: column; }
+    .value-item:not(:last-child)::after{ display:none; }
+    .value-item:not(:last-child){ border-bottom: 1px solid var(--border); }
+  }
+
+  .price-card{
+    max-width: 480px; margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
+    padding: 44px 38px;
+  }
+  .price-card-top{ text-align:center; margin-bottom: 32px; }
+  .price-tag{
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--water); margin-bottom: 14px;
+  }
+  .price-amount{
+    font-family: var(--display); font-weight: 500; font-size: 56px; color: var(--text);
+  }
+  .price-amount .currency{ font-family: var(--mono); font-size: 14px; color: var(--text-faint); vertical-align: top; margin-right: 4px; }
+  .price-amount .period{ font-family: var(--body); font-size: 17px; color: var(--text-muted); font-weight: 400; }
+  .price-sub{ font-size: 13.5px; color: var(--text-faint); margin-top: 10px; }
+
+  .price-features{ list-style:none; margin-bottom: 32px; }
+  .price-features li{
+    display:flex; align-items:flex-start; gap: 12px;
+    font-size: 14.5px; color: var(--text-muted); line-height: 1.6;
+    padding: 11px 0; border-top: 1px solid var(--border);
+  }
+  .price-features li:first-child{ border-top:none; }
+  .price-features .dot{ width:7px; height:7px; border-radius:50%; margin-top: 7px; flex-shrink:0; }
+  .dot-water{ background: var(--water); }
+  .dot-plant{ background: var(--plant); }
+  .dot-animal{ background: var(--animal); }
+  .dot-self{ background: var(--self); }
+
+  .price-foot-note{ text-align:center; font-size: 13px; color: var(--text-faint); margin-top: 18px; }
+
+  /* ---------- Closing ---------- */
+  .closing{ padding: 120px 0; text-align:center; }
+  .closing h2{
+    font-family: var(--display); font-weight: 500; font-size: clamp(30px, 4.5vw, 48px);
+    max-width: 16ch; margin: 0 auto 20px;
+  }
+  .closing p{ color: var(--text-muted); font-size: 17px; max-width: 50ch; margin: 0 auto 36px; }
+  .closing-form{
+    display:flex; gap: 12px; justify-content:center; flex-wrap: wrap;
+  }
+  .closing-form input{
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 100px;
+    padding: 15px 22px; color: var(--text); font-family: var(--body); font-size: 14px;
+    width: 320px; max-width: 80vw;
+  }
+  .closing-form input::placeholder{ color: var(--text-faint); }
+  .closing-form input:focus{ outline: 2px solid var(--water); outline-offset: 2px; }
+
+  footer{
+    border-top: 1px solid var(--border);
+    padding: 40px 0; 
+  }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:center; gap: 20px; flex-wrap: wrap;
+  }
+  .footer-disclaimer{
+    font-size: 12.5px; color: var(--text-faint); max-width: 60ch; line-height: 1.6; margin-top: 18px;
+  }
+
+  /* reveal on scroll */
+  .reveal{ opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header>
+  <nav class="nav wrap">
+    <div class="logo">Nutrición <span>Evolutiva</span></div>
+    <ul class="nav-links nav-mobile-hide">
+      <li><a href="#sistema">El sistema</a></li>
+      <li><a href="#agua">Hidratación</a></li>
+      <li><a href="#alimento">Alimento</a></li>
+      <li><a href="#cuerpo">Cuerpo</a></li>
+      <li><a href="#mente">Mente</a></li>
+      <li><a href="test/index.html">Test gratis</a></li>
+      <li><a href="#suscripcion">Suscripción</a></li>
+    </ul>
+    <a href="#suscripcion" class="nav-cta">Empezar</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Sistema de salud — 4 pilares</div>
+      <h1>Tu cuerpo no está roto. <em>Nadie te enseñó a escucharlo.</em></h1>
+      <p class="sub">Un sistema de salud bajado a tierra, sin tecnicismos ni dogma, para que entiendas qué le pasa a tu cuerpo de verdad — y qué podés hacer hoy mismo al respecto.</p>
+      <div class="hero-ctas">
+        <a href="test/index.html" class="btn-primary">Hacer el test gratis →</a>
+        <a href="#sistema" class="hero-note" style="text-decoration:none;">o conocé el sistema primero</a>
+      </div>
+    </div>
+    <div class="strata" aria-hidden="true">
+      <svg viewBox="0 0 420 440" fill="none">
+        <defs>
+          <linearGradient id="gWater" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#5fa8a0" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#5fa8a0" stop-opacity="0.45"/>
+          </linearGradient>
+          <linearGradient id="gPlant" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#8a9d68" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#8a9d68" stop-opacity="0.45"/>
+          </linearGradient>
+          <linearGradient id="gAnimal" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#c97b4a" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#c97b4a" stop-opacity="0.45"/>
+          </linearGradient>
+          <linearGradient id="gSelf" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#9684b8" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#9684b8" stop-opacity="0.45"/>
+          </linearGradient>
+        </defs>
+        <g class="strata-band">
+          <path d="M10 360 C 90 340, 150 380, 230 355 C 300 335, 360 370, 410 350 L 410 420 C 340 440, 280 410, 210 425 C 130 440, 70 410, 10 425 Z" fill="url(#gSelf)"/>
+        </g>
+        <g class="strata-band">
+          <path d="M10 270 C 100 245, 170 290, 250 260 C 320 235, 370 270, 410 250 L 410 360 C 350 380, 300 345, 230 365 C 150 385, 90 345, 10 365 Z" fill="url(#gAnimal)"/>
+        </g>
+        <g class="strata-band">
+          <path d="M10 175 C 90 150, 160 195, 240 165 C 310 140, 365 175, 410 155 L 410 265 C 345 290, 295 250, 220 270 C 140 290, 80 250, 10 270 Z" fill="url(#gPlant)"/>
+        </g>
+        <g class="strata-band">
+          <path d="M10 80 C 100 55, 175 100, 255 70 C 325 45, 375 80, 410 60 L 410 170 C 340 195, 290 155, 215 175 C 135 195, 75 155, 10 175 Z" fill="url(#gWater)"/>
+        </g>
+        <circle cx="80" cy="100" r="2" fill="#f2ebdd" opacity="0.5"/>
+        <circle cx="340" cy="120" r="2" fill="#f2ebdd" opacity="0.3"/>
+        <circle cx="200" cy="60" r="2" fill="#f2ebdd" opacity="0.4"/>
+
+        <g font-family="'IBM Plex Mono', monospace" font-size="15" letter-spacing="0.02em" paint-order="stroke fill" stroke="#1a1612" stroke-width="3" stroke-linejoin="round">
+          <text x="26" y="106" fill="#f2ebdd" font-weight="600">Hidratación</text>
+          <text x="26" y="124" fill="#f2ebdd" fill-opacity="0.8" font-size="11" stroke-width="2">agua y electrolitos</text>
+
+          <text x="26" y="201" fill="#f2ebdd" font-weight="600">Cuerpo Vegetal</text>
+          <text x="26" y="219" fill="#f2ebdd" fill-opacity="0.8" font-size="11" stroke-width="2">alimentación y digestión</text>
+
+          <text x="26" y="296" fill="#f2ebdd" font-weight="600">Cuerpo Animal</text>
+          <text x="26" y="314" fill="#f2ebdd" fill-opacity="0.8" font-size="11" stroke-width="2">sueño, movimiento, tensión</text>
+
+          <text x="26" y="391" fill="#f2ebdd" font-weight="600">Cuerpo del Yo</text>
+          <text x="26" y="409" fill="#f2ebdd" fill-opacity="0.8" font-size="11" stroke-width="2">mente, emociones, estrés</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="test-promo reveal">
+      <a href="test/index.html" class="test-promo-step main">
+        <span class="step-num">01</span>
+        <h3>Hacé el test</h3>
+        <p>28 preguntas, 4-5 minutos, sobre tu cuerpo y cómo tomás decisiones.</p>
+        <span class="step-cta">Empezar ahora →</span>
+      </a>
+      <div class="test-promo-arrow">→</div>
+      <div class="test-promo-step">
+        <span class="step-num">02</span>
+        <h3>Tu resultado</h3>
+        <p>Un perfil personalizado con lo que notamos en tus propias respuestas.</p>
+      </div>
+      <div class="test-promo-arrow">→</div>
+      <div class="test-promo-step">
+        <span class="step-num">03</span>
+        <h3>Recomendaciones</h3>
+        <p>Qué pilar priorizar hoy y qué herramienta te conviene empezar a usar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="intro" id="sistema">
+  <div class="wrap intro-inner reveal">
+    <div class="intro-label">Cómo funciona</div>
+    <p class="intro-text">
+      Esto no es una dieta más ni una lista de prohibiciones. Es un sistema construido sobre <strong>4 pilares del cuerpo</strong>, ordenados de lo más básico a lo más profundo: primero el agua, después lo que comés, después cómo te movés, y por último por qué pensás y sentís como pensás y sentís.
+      Aprendí esto en años de formación en medicina ancestral. Acá te lo cuento a mi manera: <strong>sin tecnicismos, con micro-acciones que podés empezar hoy</strong>, y con un producto seleccionado por mí para cada pilar — porque entender algo es el primer paso, pero tener la herramienta correcta es lo que lo hace sostenible.
+    </p>
+  </div>
+</section>
+
+<nav class="pillars-nav reveal">
+  <a href="#agua" style="--dotcolor:#5fa8a0"><span class="dot"></span><span class="num">01 — Agua</span></a>
+  <a href="#alimento" style="--dotcolor:#8a9d68"><span class="dot"></span><span class="num">02 — Alimento</span></a>
+  <a href="#cuerpo" style="--dotcolor:#c97b4a"><span class="dot"></span><span class="num">03 — Cuerpo</span></a>
+  <a href="#mente" style="--dotcolor:#9684b8"><span class="dot"></span><span class="num">04 — Mente</span></a>
+</nav>
+
+<!-- PILAR 1 — AGUA -->
+<section class="pillar" id="agua" style="--pcolor:#5fa8a0; --psoft: rgba(95,168,160,0.14);">
+  <div class="wrap pillar-grid">
+    <div class="reveal">
+      <div class="pillar-eyebrow"><span class="n">01</span> La base — Hidratación</div>
+      <h2>Hidratarte mal sin saberlo</h2>
+      <p class="pillar-body">
+        Si tomás dos litros de agua por día pensando que estás haciendo todo bien, puede que te estés deshidratando igual. <strong>El agua sin sal no hidrata, diluye.</strong> Tu cuerpo necesita electrolitos para que esa agua entre de verdad a tus células — si no, la orinás y seguís con sed, cansancio o calambres.
+      </p>
+      <div class="micro">
+        <span class="label">Micro-acción de hoy</span>
+        <p>Agregá una pizca de sal mineral de calidad a tu primer vaso de agua del día, en ayunas.</p>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-tag">Producto recomendado</div>
+      <div class="product-visual">
+        <svg class="body-organ-svg" viewBox="0 0 200 300" fill="none">
+          <circle cx="100" cy="38" r="22" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="68" y="64" width="64" height="110" rx="28" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="38" y="72" width="16" height="85" rx="8" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="146" y="72" width="16" height="85" rx="8" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="76" y="170" width="20" height="100" rx="10" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="104" y="170" width="20" height="100" rx="10" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <g class="organ-glow">
+            <path d="M84 138 Q75 148 79 162 Q86 173 96 165 Q93 149 84 138 Z" fill="var(--water)"/>
+            <path d="M116 138 Q125 148 121 162 Q114 173 104 165 Q107 149 116 138 Z" fill="var(--water)"/>
+          </g>
+          <circle class="organ-drift" cx="90" cy="120" r="2.5" fill="var(--water)"/>
+          <circle class="organ-drift" style="animation-delay:-1.2s" cx="112" cy="112" r="2" fill="var(--water)"/>
+          <circle class="organ-drift" style="animation-delay:-2.3s" cx="100" cy="128" r="1.8" fill="var(--water)"/>
+        </svg>
+      </div>
+      <div class="product-name">Sal Mineral + Dosificador</div>
+      <p class="product-desc">Sal sin refinar con minerales traza. Pensada para una proporción de referencia de 4-6 g por litro de agua. Incluye dosificador para usar todos los días sin pensarlo.</p>
+      <div class="product-foot">
+        <span class="product-price">Próximamente</span>
+        <a href="#" class="product-btn">Quiero este producto</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILAR 2 — ALIMENTO -->
+<section class="pillar reverse" id="alimento" style="--pcolor:#8a9d68; --psoft: rgba(138,157,104,0.14);">
+  <div class="wrap pillar-grid">
+    <div class="product-card reveal">
+      <div class="product-tag">Producto recomendado</div>
+      <div class="product-visual">
+        <svg class="body-organ-svg" viewBox="0 0 200 300" fill="none">
+          <circle cx="100" cy="38" r="22" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="68" y="64" width="64" height="110" rx="28" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="38" y="72" width="16" height="85" rx="8" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="146" y="72" width="16" height="85" rx="8" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="76" y="170" width="20" height="100" rx="10" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="104" y="170" width="20" height="100" rx="10" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <g class="organ-glow">
+            <ellipse cx="104" cy="98" rx="17" ry="13" fill="var(--plant)"/>
+          </g>
+          <g class="organ-glow slow">
+            <path d="M76 128 Q100 118 124 128 Q100 142 76 138 Q100 155 124 150" stroke="var(--plant)" stroke-width="5" stroke-linecap="round" fill="none"/>
+          </g>
+        </svg>
+      </div>
+      <div class="product-name">Kit Digestivo</div>
+      <p class="product-desc">Vinagre de manzana con la madre + bicarbonato de sodio, en envase dosificador, con guía de cuándo y cómo tomarlo antes de comidas pesadas.</p>
+      <div class="product-foot">
+        <span class="product-price">Próximamente</span>
+        <a href="#" class="product-btn">Quiero este producto</a>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="pillar-eyebrow"><span class="n">02</span> Cuerpo Vegetal — Alimento</div>
+      <h2>Tu intestino no perdona nada</h2>
+      <p class="pillar-body">
+        No es solo lo que comés, es lo que tu cuerpo logra digerir y aprovechar de verdad. Cuando le das cosas que no reconoce, se inflama por dentro y tu intestino se vuelve ácido — el ambiente perfecto para que crezcan los "bichos malos". <strong>Comer bien no es contar calorías, es darle a tu cuerpo lo que sabe procesar.</strong>
+      </p>
+      <div class="micro">
+        <span class="label">Micro-acción de hoy</span>
+        <p>Un chupito de vinagre de manzana con bicarbonato antes de la comida más pesada del día.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILAR 3 — CUERPO -->
+<section class="pillar" id="cuerpo" style="--pcolor:#c97b4a; --psoft: rgba(201,123,74,0.14);">
+  <div class="wrap pillar-grid">
+    <div class="reveal">
+      <div class="pillar-eyebrow"><span class="n">03</span> Cuerpo Animal — Movimiento</div>
+      <h2>Tu cuerpo te habla a través del dolor</h2>
+      <p class="pillar-body">
+        Las contracturas, las cefaleas, las tensiones — no son "normales", son tu cuerpo pidiendo que lo escuches. Se pueden mejorar e incluso eliminar corrigiendo la postura y encontrando el ritmo de respiración que tu cuerpo necesita. <strong>Empieza por respirar bien, y el resto del cuerpo te lo va a agradecer.</strong>
+      </p>
+      <div class="micro">
+        <span class="label">Micro-acción de hoy</span>
+        <p>5 minutos de respiración nasal consciente antes de dormir.</p>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-tag">Producto recomendado</div>
+      <div class="product-visual">
+        <svg class="body-organ-svg" viewBox="0 0 200 300" fill="none">
+          <circle cx="100" cy="38" r="22" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="68" y="64" width="64" height="110" rx="28" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="38" y="72" width="16" height="85" rx="8" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="146" y="72" width="16" height="85" rx="8" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="76" y="170" width="20" height="100" rx="10" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="104" y="170" width="20" height="100" rx="10" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <g class="organ-glow">
+            <path d="M96 76 Q78 82 76 106 Q78 120 92 113 Q97 96 96 76 Z" fill="var(--animal)"/>
+            <path d="M104 76 Q122 82 124 106 Q122 120 108 113 Q103 96 104 76 Z" fill="var(--animal)"/>
+          </g>
+          <g class="organ-glow slow">
+            <path d="M100 100 C96 93 87 95 87 103 C87 111 100 120 100 120 C100 120 113 111 113 103 C113 95 104 93 100 100 Z" fill="var(--animal)"/>
+          </g>
+        </svg>
+      </div>
+      <div class="product-name">Cinta Nasal + Guía de Respiración</div>
+      <p class="product-desc">Cinta nasal para dormir con respiración nasal completa, más una guía corta de técnicas de respiración para bajar tensión y mejorar el descanso.</p>
+      <div class="product-foot">
+        <span class="product-price">Próximamente</span>
+        <a href="#" class="product-btn">Quiero este producto</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILAR 4 — MENTE -->
+<section class="pillar reverse" id="mente" style="--pcolor:#9684b8; --psoft: rgba(150,132,184,0.14); border-bottom:none;">
+  <div class="wrap pillar-grid">
+    <div class="product-card reveal">
+      <div class="product-tag">Producto recomendado</div>
+      <div class="product-visual">
+        <svg class="body-organ-svg" viewBox="0 0 200 300" fill="none">
+          <circle cx="100" cy="38" r="22" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="68" y="64" width="64" height="110" rx="28" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="38" y="72" width="16" height="85" rx="8" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="146" y="72" width="16" height="85" rx="8" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="76" y="170" width="20" height="100" rx="10" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <rect x="104" y="170" width="20" height="100" rx="10" stroke="var(--text)" stroke-opacity="0.18" stroke-width="1.2"/>
+          <g class="organ-glow">
+            <ellipse cx="100" cy="36" rx="19" ry="15" fill="var(--self)"/>
+          </g>
+          <path d="M88 30 Q95 24 100 30 Q105 24 112 30" stroke="var(--bg)" stroke-opacity="0.5" stroke-width="1.2" fill="none"/>
+          <path d="M88 40 Q95 34 100 40 Q105 34 112 40" stroke="var(--bg)" stroke-opacity="0.5" stroke-width="1.2" fill="none"/>
+          <circle class="organ-drift" cx="72" cy="60" r="2" fill="var(--self)"/>
+          <line class="organ-drift" x1="80" y1="45" x2="72" y2="60" stroke="var(--self)" stroke-width="0.8"/>
+          <circle class="organ-drift" style="animation-delay:-1.6s" cx="128" cy="62" r="2" fill="var(--self)"/>
+          <line class="organ-drift" style="animation-delay:-1.6s" x1="120" y1="46" x2="128" y2="62" stroke="var(--self)" stroke-width="0.8"/>
+        </svg>
+      </div>
+      <div class="product-name">Journal Guiado + Audios</div>
+      <p class="product-desc">30 días de preguntas progresivas para entender por qué sos como sos, acompañado de audios cortos de reflexión y respiración guiada.</p>
+      <div class="product-foot">
+        <span class="product-price">Próximamente</span>
+        <a href="#" class="product-btn">Quiero este producto</a>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="pillar-eyebrow"><span class="n">04</span> Cuerpo del Yo — Mente</div>
+      <h2>Por qué sos como sos</h2>
+      <p class="pillar-body">
+        Muchos malestares no vienen del cuerpo, vienen de cómo te relacionás con vos mismo y con el mundo que te rodea. <strong>Tus creencias y tu forma de sentir también enferman o también curan.</strong> Este pilar no reemplaza terapia — es el espacio para empezar a hacerte las preguntas que importan.
+      </p>
+      <div class="micro">
+        <span class="label">Micro-acción de hoy</span>
+        <p>Respondé una pregunta de journaling: "¿qué creencia traigo de mi familia que ya no me sirve?"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="subscription" id="suscripcion">
+  <div class="wrap">
+    <div class="sub-head reveal">
+      <div class="eyebrow" style="justify-content:center;">Lo que cambia con el tiempo</div>
+      <h2>Dormir bien, digerir bien, sostener tu energía sin depender de café ni pastillas para llegar al final del día.</h2>
+      <p class="sub-lead">No es fuerza de voluntad ni una dieta más. Es aplicar, en el orden correcto, lo que ya está filtrado por mí — para que vos no tengas que investigar, ni adivinar qué hacer primero.</p>
+    </div>
+
+    <div class="value-row reveal">
+      <div class="value-item">
+        <span class="value-label">Tu primer cambio</span>
+        <span class="value-val">Hoy, con la primera micro-acción — no en la clase 5</span>
+      </div>
+      <div class="value-item">
+        <span class="value-label">Lo que hacés vos</span>
+        <span class="value-val">Seguir el orden. La investigación ya la hice yo.</span>
+      </div>
+      <div class="value-item">
+        <span class="value-label">De dónde sale</span>
+        <span class="value-val">Años de estudio en medicina ancestral, traducidos a la práctica</span>
+      </div>
+    </div>
+
+    <div class="price-card reveal">
+      <div class="price-card-top">
+        <div class="price-tag">Suscripción mensual</div>
+        <div class="price-amount"><span class="currency">USD</span>$70<span class="period">/mes</span></div>
+        <p class="price-sub">Cancelás cuando quieras. Sin letra chica, sin permanencia mínima.</p>
+      </div>
+
+      <ul class="price-features">
+        <li><span class="dot dot-water"></span> El protocolo completo de tu pilar prioritario — los pasos exactos, no la idea general</li>
+        <li><span class="dot dot-plant"></span> Un cambio nuevo por semana. Nunca 50 tareas el primer día.</li>
+        <li><span class="dot dot-animal"></span> Seguimiento mensual de tu propio test, para ver el número moverse de verdad</li>
+        <li><span class="dot dot-self"></span> Contenido nuevo cada mes, filtrado por mí — vos no tenés que decidir qué es verdad y qué es moda</li>
+        <li><span class="dot dot-water"></span> 15% de descuento de por vida en todo lo que compres en la Tienda</li>
+        <li><span class="dot dot-plant"></span> Comunidad y acceso anticipado a cada lanzamiento</li>
+      </ul>
+
+      <a href="#" class="btn-primary" style="width:100%; text-align:center; box-sizing:border-box;">Quiero mi primer cambio hoy</a>
+      <p class="price-foot-note">Si no es para vos, te vas cuando quieras — no hay preguntas ni permanencia. El primer pilar lo podés ver gratis arriba, sin suscribirte a nada.</p>
+    </div>
+  </div>
+</section>
+
+<section class="closing" id="empezar">
+  <div class="wrap reveal">
+    <div class="eyebrow" style="justify-content:center;">Gratis</div>
+    <h2>¿No sabés por dónde empezar? Hacé el test.</h2>
+    <p>28 preguntas que combinan los 4 pilares con tu forma de pensar y decidir. Al final vas a saber tu perfil, tu prioridad y tu primer paso.</p>
+    <a href="test/index.html" class="btn-primary">Hacer el test gratis →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="logo" style="font-size:16px;">Nutrición <span>Evolutiva</span></div>
+      <ul class="nav-links" style="gap:24px;">
+        <li><a href="#sistema">El sistema</a></li>
+        <li><a href="#empezar">Empezar</a></li>
+      </ul>
+    </div>
+    <p class="footer-disclaimer">
+      La información de este sitio tiene fines educativos y no sustituye una consulta médica. Consultá con un profesional de la salud antes de hacer cambios significativos en tu alimentación, hidratación o suplementación.
+    </p>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  els.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
